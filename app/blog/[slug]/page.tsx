@@ -20,7 +20,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const url = postEncodedPath(p);
   const share = shareMeta(ogKey(p), `${p.title} - ${BRAND}`, { title: p.title, description: p.description, url });
   return {
-    title: `${p.title} | ${BRAND}`,
+    title: process.env.WEBBLOG && `${p.title} | ${BRAND}`.length > 40 ? p.title : `${p.title} | ${BRAND}`, // 서브도메인 블로그는 title 전체 40자
     description: p.description,
     alternates: { canonical: url },
     ...share,

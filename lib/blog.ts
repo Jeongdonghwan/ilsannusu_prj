@@ -12,7 +12,7 @@ export interface Post {
   publishedAt: string; sections: Section[];
 }
 
-const DIR = path.join(process.cwd(), 'content', 'blog');
+const DIR = path.join(process.cwd(), 'content', process.env.WEBBLOG ? 'webblog' : 'blog') /* WEBBLOG=1: 서브도메인 블로그(scripts/deploy_blog.sh) */;
 
 function parse(raw: string) {
   const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);

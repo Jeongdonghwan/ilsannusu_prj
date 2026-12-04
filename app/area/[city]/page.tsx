@@ -8,7 +8,7 @@ import { BRAND, shareMeta } from '../../../lib/site';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return openCities().map((city) => ({ city }));
+  return openCities().slice(0, process.env.WEBBLOG ? 1 : undefined).map((city) => ({ city }));
 }
 const dec = (s: string) => { try { return decodeURIComponent(s); } catch { return s; } };
 const KIND: Record<string, string> = { 시구: '시·구', 생활권: '생활권·신도시', 동: '동', 읍면: '읍·면' };

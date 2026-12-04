@@ -70,7 +70,7 @@ def render(bases, key, title, sub):
 def blog_posts():  # content/blog/*.md ('_' 시작 = 비공개, 공개일이 빌드일보다 미래면 제외 — lib/blog.ts 와 같은 규칙) → [(slug, title)]
     today = os.environ.get('BUILD_DATE') or (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime('%Y-%m-%d')
     out = []
-    for f in sorted((ROOT / 'content' / 'blog').glob('[!_]*.md')):
+    for f in sorted((ROOT / 'content' / ('webblog' if os.environ.get('WEBBLOG') else 'blog')).glob('[!_]*.md')):
         head = f.read_text(encoding='utf-8').split('\n---', 1)[0]  # 첫 '---' ~ 닫는 '---' 앞
         meta = dict(re.findall(r'^(\w+):\s*(.*?)\s*$', head, re.M))
         date = meta.get('date') or meta.get('publishedAt') or ''
