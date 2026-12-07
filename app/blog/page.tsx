@@ -6,8 +6,8 @@ import { breadcrumbJsonLd, itemListJsonLd } from '../../lib/jsonld';
 import { Actions, IconArrow, JsonLd } from '../../components/Common';
 import { BRAND, shareMeta } from '../../lib/site';
 
-const TITLE = `누수 궁금증 블로그 | ${BRAND}`;
-const DESC = `아랫집 누수 책임, 누수 보험, 수도요금이 갑자기 늘었을 때, 탐지 장비 차이처럼 누수탐지·누수공사·하수구 막힘에 대해 자주 받는 질문을 ${BRAND}가 글로 정리합니다.`;
+const TITLE = process.env.WEBBLOG ? '일산·파주·김포·은평·마포 누수탐지업체·배관누수·누수 | 스타누수탐지' : `누수 궁금증 블로그 | ${BRAND}`;
+const DESC = process.env.WEBBLOG ? '일산·파주·김포·은평·마포·운정·한강신도시 누수탐지업체·배관누수·화장실누수·아랫집누수 전체 글. 새는 곳 찾는 순서, 스타누수탐지' : `아랫집 누수 책임, 누수 보험, 수도요금이 갑자기 늘었을 때, 탐지 장비 차이처럼 누수탐지·누수공사·하수구 막힘에 대해 자주 받는 질문을 ${BRAND}가 글로 정리합니다.`;
 export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
