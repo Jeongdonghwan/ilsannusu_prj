@@ -2,14 +2,22 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CASES, CITIES, OPEN_PAGES, PLACES, openCities, cityPages, cityPath, pagePath, pageEncodedPath, inSitemap } from '../lib/data';
 import { TOOLS } from '../lib/compose';
-import { getPosts, postPath } from '../lib/blog';
+import { getPosts, postPath, postEncodedPath } from '../lib/blog';
 import { BRAND, CONTACT, PLACE, KAKAO, BLOG, tel, smsHref, shareMeta } from '../lib/site';
 import { faqJsonLd, itemListJsonLd } from '../lib/jsonld';
 import { Actions, IconArrow, IconMsg, IconPhone, IconPin, JsonLd, SectionHead, Ticker } from '../components/Common';
 
 const HOME_TITLE = `${BRAND} | 일산 누수탐지·누수공사·하수구 막힘`;
 const HOME_DESC = '일산동구 정발산동 누수탐지 업체. 열화상·청음식·가스식 장비 6종으로 새는 곳을 찾아 그 부위만 수리, 연중무휴 긴급출동.';
-export const metadata: Metadata = {
+const BLOG_HOME_TITLE = `${BRAND} 블로그 | 누수 궁금증 답`;
+const BLOG_HOME_DESC = `${BRAND}가 쓰는 누수 블로그입니다. 아랫집 누수 책임, 누수 보험, 수도요금, 탐지 장비 차이를 한 편에 하나씩 답합니다.`;
+// WEBBLOG=1(서브도메인 블로그) 빌드면 블로그 홈 메타, 아니면 본 사이트 메타 그대로
+export const metadata: Metadata = process.env.WEBBLOG ? {
+  title: BLOG_HOME_TITLE,
+  description: BLOG_HOME_DESC,
+  alternates: { canonical: '/', types: { 'application/rss+xml': '/rss.xml' } },
+  ...shareMeta('blog', `${BRAND} 누수 궁금증 블로그`, { title: BLOG_HOME_TITLE, description: BLOG_HOME_DESC, url: '/' }),
+} : {
   title: HOME_TITLE,
   description: HOME_DESC,
   alternates: { canonical: '/', types: { 'application/rss+xml': '/rss.xml' } },
@@ -32,7 +40,58 @@ const FAQ = [
   { q: '하수구·변기 막힘도 하나요?', a: '네. 변기·싱크대·하수구 막힘 처리와 고압세척, 관로 문제, 언 수도 녹임(해빙)도 주요업무입니다.' },
 ];
 
+// WEBBLOG=1 빌드: 메인 첫 화면 + 바로 아래 최근 글. webblog_out.py 가 data-webblog-home 이 있는 index.html 만 남긴다
+function BlogHome() {
+  const posts = getPosts();
+  return (
+    <main data-webblog-home>
+      <JsonLd data={itemListJsonLd(posts.map((p) => ({ name: p.title, path: postEncodedPath(p) })))} />
+      <section className="hero hero-star">
+        <div className="wrap star-grid">
+          <div className="star-text">
+            <p className="star-eyebrow">누수탐지 <em>블로그</em></p>
+            <h1><img src="/img/star-emblem.png" alt="스타누수탐지 STAR 로고" width={215} height={214} /><span style={{ fontSize: 'clamp(1.5rem, 3.4vw, 2.6rem)', lineHeight: 1.15 }}><span style={{ display: 'block', whiteSpace: 'nowrap' }}>{BRAND} 블로그,</span><span style={{ display: 'block', whiteSpace: 'nowrap' }}>누수 궁금증 답</span></span></h1>
+            <p className="star-lead">{BRAND}는 일산동구 정발산동에서 누수탐지·누수공사·하수구 막힘을 합니다. 상담 때 자주 받는 질문을 한 편에 하나씩 글로 답합니다.</p>
+            <div className="star-btns">
+              <a className="sb sb-tel" href={tel}><IconPhone /><span>전화문의 {CONTACT.phone}</span></a>
+              {KAKAO
+                ? <a className="sb sb-kakao" href={KAKAO} target="_blank" rel="noopener noreferrer"><IconMsg /><span>카카오톡 상담</span></a>
+                : <a className="sb sb-kakao" href={PLACE.url} target="_blank" rel="noopener noreferrer"><IconPin /><span>네이버 플레이스</span></a>}
+              <a className="sb sb-sms" href={smsHref}><IconMsg /><span>누수사진 문자 보내기</span></a>
+              <a className="sb sb-blog" href={BLOG} target="_blank" rel="noopener noreferrer"><span>블로그 작업사례 보기</span></a>
+            </div>
+          </div>
+          <figure className="star-photo">
+            <img src="/img/hero-star.webp" alt={`${BRAND} 기사가 싱크대 하부장 배관에 탐지 장비를 대고 누수를 확인하는 모습`} width={666} height={602} />
+          </figure>
+        </div>
+        <ul className="star-points wrap">
+          {['정확한 진단', '최소한의 공사', '합리적인 비용', '24시간 상담', '보험처리 지원', 'A/S 보장'].map((x) => <li key={x}>{x}</li>)}
+        </ul>
+      </section>
+      <div className="wrap content">
+        <section className="sec">
+          <SectionHead no="" title="최신 블로그" sub={`${posts.length}편 · 새 글이 위에 옵니다.`} />
+          <ol className="post-list">
+            {posts.slice(0, 20).map((p) => (
+              <li key={p.slug} data-reveal>
+                <Link href={postPath(p)}>
+                  <span className="meta">{p.publishedAt.replace(/-/g, '.')}</span>
+                  <h3>{p.title}</h3>
+                  <p>{p.description}</p>
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <p data-reveal><Link href="/blog/" className="more">전체 글 보기 <IconArrow /></Link></p>
+        </section>
+      </div>
+    </main>
+  );
+}
+
 export default function Home() {
+  if (process.env.WEBBLOG) return <BlogHome />;
   const cities = openCities();
   // 메인 캐러셀: 시·구 대표 페이지 + 열린 생활권 대표 페이지 (최대 30)
   const hubs = OPEN_PAGES.filter((p) => inSitemap(p) && !p.mod && p.service === '누수탐지').slice(0, 30);
