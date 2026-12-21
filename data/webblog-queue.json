@@ -5668,5 +5668,96 @@
   "region": "",
   "track": "클릭",
   "status": "pending"
+ },
+ {
+  "keyword": "고압세척",
+  "volume": 610,
+  "region": "",
+  "track": "노출",
+  "status": "pending"
+ },
+ {
+  "keyword": "김포하수구막힘",
+  "volume": 2020,
+  "region": "",
+  "track": "노출",
+  "status": "pending"
+ },
+ {
+  "keyword": "마포구하수구막힘",
+  "volume": 1550,
+  "region": "",
+  "track": "노출",
+  "status": "pending"
+ },
+ {
+  "keyword": "변기막힘",
+  "volume": 14880,
+  "region": "",
+  "track": "노출",
+  "status": "pending"
+ },
+ {
+  "keyword": "변기역류",
+  "volume": 720,
+  "region": "",
+  "track": "노출",
+  "status": "pending"
+ },
+ {
+  "keyword": "수도계량기동파",
+  "volume": 170,
+  "region": "",
+  "track": "노출",
+  "status": "pending"
+ },
+ {
+  "keyword": "수도동파",
+  "volume": 470,
+  "region": "",
+  "track": "노출",
+  "status": "pending"
+ },
+ {
+  "keyword": "수도동파방지",
+  "volume": 1600,
+  "region": "",
+  "track": "노출",
+  "status": "pending"
+ },
+ {
+  "keyword": "싱크대막힘",
+  "volume": 7200,
+  "region": "",
+  "track": "노출",
+  "status": "pending"
+ },
+ {
+  "keyword": "아파트누수보험",
+  "volume": 3840,
+  "region": "",
+  "track": "노출",
+  "status": "pending"
+ },
+ {
+  "keyword": "일산하수구막힘",
+  "volume": 2230,
+  "region": "",
+  "track": "노출",
+  "status": "pending"
+ },
+ {
+  "keyword": "하수구막힘",
+  "volume": 39180,
+  "region": "",
+  "track": "노출",
+  "status": "pending"
+ },
+ {
+  "keyword": "화장실하수구냄새",
+  "volume": 3960,
+  "region": "",
+  "track": "노출",
+  "status": "pending"
  }
 ]
